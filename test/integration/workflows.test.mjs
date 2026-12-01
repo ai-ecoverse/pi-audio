@@ -34,7 +34,7 @@ test('pipelineFitsHarness accepts refs at or below the harness within its major'
 
 test('ci.yml calls the pipeline at or below the slicc-shared-web devDependency version', () => {
   const version = pkg.devDependencies['@ai-ecoverse/slicc-shared-web'];
-  assert.match(version, /^2\.\d+\.\d+$/);
+  assert.match(version, /^3\.\d+\.\d+$/);
   const uses = ci.match(
     /uses: ai-ecoverse\/slicc-shared-web\/\.github\/workflows\/pipeline\.yml@v(\d+\.\d+\.\d+)\s/
   );
@@ -66,6 +66,11 @@ test('ci.yml grants what the pipeline asks for and picks no runner', () => {
   }
   assert.doesNotMatch(ci, /runs-on|CERT_RUNNER|CERT_LIGHT_RUNNER|CI_RUNNER/);
   assert.doesNotMatch(ci, /#/);
+});
+
+test('ci.yml leaves the node version to the pipeline, so only its release job moves to Node 26', () => {
+  assert.doesNotMatch(ci, /node-version/);
+  assert.equal(pkg.engines.node, '>=24');
 });
 
 test('the pipeline tests exactly what npm test runs, on one shard', () => {
