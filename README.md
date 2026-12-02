@@ -133,6 +133,7 @@ Background beds, and the talker's own voice, leak into the microphone and cause 
 - echo mode is `wasm` or `none`, and playback is plain Web Audio (no WebRTC loopback);
 - the host supplies the microphone as an `AudioSource`;
 - pi-audio's worklets release themselves through `bindWorkletNode`, because returning `false` doesn't stop a processor in `node-web-audio-api`.
+- node-web-audio-api 2.3+ needs libpipewire and libdbus at load on Linux; on headless servers or CI, use 2.2.x or install web-audio-api.
 
 ## Usage and pricing
 
