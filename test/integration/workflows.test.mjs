@@ -52,6 +52,13 @@ test('ci.yml runs on pull requests, the merge queue and pushes to main only', ()
   assert.match(ci, /cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}/);
 });
 
+test('ci.yml keys pull request runs by PR number so late PR runs never cancel main', () => {
+  assert.match(
+    ci,
+    /^ {2}group: ci-\$\{\{ github\.event\.pull_request\.number \|\| github\.ref \}\}$/m
+  );
+});
+
 test('ci.yml grants what the pipeline asks for and picks no runner', () => {
   for (const line of [
     'contents: write',
