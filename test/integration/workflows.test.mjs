@@ -46,7 +46,7 @@ test('ci.yml calls the pipeline at or below the slicc-shared-web devDependency v
 test('ci.yml runs on pull requests, the merge queue and pushes to main only', () => {
   assert.match(
     ci,
-    /^on:\n {2}pull_request:\n {2}merge_group:\n {2}push:\n {4}branches: \[main\]\n\n/m
+    /^on:\n {2}pull_request:\n {4}types: \[opened, synchronize, reopened, ready_for_review\]\n {2}merge_group:\n {2}push:\n {4}branches: \[main\]\n\n/m
   );
   assert.doesNotMatch(ci, /workflow_dispatch|schedule/);
   assert.match(ci, /cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}/);
