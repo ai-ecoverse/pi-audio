@@ -88,10 +88,7 @@ const AUDIO_TAP_CLASSIC = [
 ].join('\n');
 
 export async function loadNodeAudioEngine(engine: NodeAudioEngine): Promise<NodeAudioModule> {
-  if (engine === 'node-web-audio-api') {
-    return (await import('node-web-audio-api')) as unknown as NodeAudioModule;
-  }
-  return (await import('web-audio-api')) as unknown as NodeAudioModule;
+  return (await import(engine)) as NodeAudioModule;
 }
 
 export async function openNodeAudio(options: NodeAudioOptions = {}): Promise<NodeAudioSession> {
