@@ -30,6 +30,7 @@ export type KnownRealtimeApi =
   | 'openai-realtime'
   | 'openai-live'
   | 'xai-realtime'
+  | 'meta-realtime'
   | 'gemini-live'
   | 'elevenlabs-agents'
   | 'fish-agents';

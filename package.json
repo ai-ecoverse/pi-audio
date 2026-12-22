@@ -78,6 +78,10 @@
       "types": "./dist/types/openai-live/index.d.ts",
       "default": "./dist/openai-live/index.js"
     },
+    "./meta-realtime": {
+      "types": "./dist/types/meta-realtime/index.d.ts",
+      "default": "./dist/meta-realtime/index.js"
+    },
     "./gemini-live": {
       "types": "./dist/types/gemini-live/index.d.ts",
       "default": "./dist/gemini-live/index.js"

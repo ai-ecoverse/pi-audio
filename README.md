@@ -18,7 +18,7 @@ A TypeScript ES module library for Node 24 and newer, and for browsers.
 ## Three ways to talk to an agent
 
 - **Voice turns.** A provider is the ears and the mouth; the pi agent is the brain. Speech becomes a `UserMessage`, the agent runs a normal turn, and only its final answer is spoken. Works with any speech-to-text and TTS adapter. See `voiceTurns`.
-- **Realtime.** A speech-to-speech model (OpenAI Realtime, GPT-Live, xAI Voice, Gemini Live) holds the conversation as the _talker_. The pi agent is the _thinker_ behind one tool, `ask_agent`. See `connectRealtime` and `bindThinker`.
+- **Realtime.** A speech-to-speech model (OpenAI Realtime, GPT-Live, xAI Voice, Gemini Live, Muse) holds the conversation as the _talker_. The pi agent is the _thinker_ behind one tool, `ask_agent`. See `connectRealtime` and `bindThinker`.
 - **Hosted cascades.** ElevenLabs Agents and Fish Audio agents run speech-to-text, an LLM and TTS on their own servers, and plug into the same realtime session and talker/thinker binding. Their talker LLM can be a vendor model or a `CustomLlm`: any OpenAI-compatible endpoint, described with pi's own model fields (`baseUrl`, `id`, `api`, `headers`).
 
 ## Models and adapters
@@ -39,6 +39,7 @@ Each adapter is its own subpath and registers nothing until you call its `regist
 | `./wavespeed`         | `registerWaveSpeed`                  | Batch Whisper and MiniMax speech (not for live voice)                                             |
 | `./openai-realtime`   | `registerOpenAIRealtime`             | `gpt-realtime-2`, `gpt-realtime-2.1`                                                              |
 | `./openai-live`       | `registerOpenAILive`                 | GPT-Live (`gpt-live-1.2`); tools run on a delegated model                                         |
+| `./meta-realtime`     | `registerMetaRealtime`               | Muse Realtime Voice (`muse-realtime-voice-1.0`); tools run on a delegated model                   |
 | `./gemini-live`       | `registerGeminiLive`                 | Gemini Live (`gemini-3.8-live` and others)                                                        |
 | `./elevenlabs-agents` | `registerElevenLabsAgents`           | ElevenLabs Agents cascade, `provisionAgent`, `elevenLabsCustomLlm`                                |
 | `./fish-agents`       | `registerFishAgents`                 | Fish Audio agents cascade (WebRTC via LiveKit), `provisionAgent`, `fishCustomLlm`                 |
