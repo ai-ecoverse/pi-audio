@@ -291,7 +291,10 @@ class MuseSession implements RealtimeSession {
       error: text(error.message),
       fatal: this.#startedAt === undefined,
     });
-    if (this.#requested !== undefined && error.event_id === this.#requested) this.#release();
+    if (this.#requested === undefined) return;
+    if (text(error.event_id) !== '' && error.event_id !== this.#requested) return;
+    this.#release();
+    if (this.#heldCreate) this.#createResponse();
   }
 
   #responseDone(message: Record<string, unknown>): void {

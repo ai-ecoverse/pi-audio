@@ -162,6 +162,11 @@ test('muse speaks again after the server refuses a response', async () => {
     await next('error');
     session.inject('Tests done.', 'when_idle');
     assert.equal(creates().length, 2);
+    session.inject('Deploy done.', 'when_idle');
+    assert.equal(creates().length, 2);
+    server({ type: 'error', error: { message: 'refused without an id' } });
+    await next('error');
+    assert.equal(creates().length, 3);
   } finally {
     unregister();
     await session.close();
