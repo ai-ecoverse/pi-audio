@@ -82,6 +82,10 @@ export function recentTurns(turns: HistoryTurn[], maxTurns: number, maxChars: nu
   return kept;
 }
 
+export function seedTurns(messages: Message[] | undefined): HistoryTurn[] {
+  return recentTurns(historyTurns(messages), 128, 16_000);
+}
+
 export function splitText(value: string, maxChars: number): string[] {
   const parts: string[] = [];
   let rest = value;

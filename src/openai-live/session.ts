@@ -7,14 +7,13 @@ import {
   type DelegateOptions,
   EventFeed,
   functionTool,
-  historyTurns,
   mergeHeaders,
   parseArguments,
   parseRecord,
-  recentTurns,
   record,
   requireApiKey,
   resultText,
+  seedTurns,
   splitText,
   ToolSteps,
   text,
@@ -45,8 +44,6 @@ export interface OpenAILiveOptions {
 }
 
 const maxAppendChars = 1500;
-const maxHistoryTurns = 128;
-const maxHistoryChars = 16_000;
 
 const appendTypes: Record<Delivery, string> = {
   silent: 'session.thinking.append',
@@ -73,8 +70,7 @@ function responsesConfig(context: RealtimeContext, delegate: DelegateOptions): J
 }
 
 function historyInput(context: RealtimeContext): JsonObject[] {
-  const turns = recentTurns(historyTurns(context.history), maxHistoryTurns, maxHistoryChars);
-  return turns.map((turn) => ({
+  return seedTurns(context.history).map((turn) => ({
     type: 'message',
     role: turn.role,
     content: [{ type: turn.role === 'user' ? 'input_text' : 'output_text', text: turn.text }],

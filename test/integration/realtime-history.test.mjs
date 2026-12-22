@@ -6,11 +6,15 @@ import { registerXaiRealtime } from '@ai-ecoverse/pi-audio/xai';
 import { context, fakeSocket } from './fixtures/realtime-socket.mjs';
 
 test('xai and openai realtime seed history, and xai resumption does not repeat it', async () => {
-  const seeded = async (register, provider, id, connect) => {
+  const seeded = async (register, provider, id, connect, history) => {
     const socket = fakeSocket();
     const unregister = register({ socket: socket.Socket });
     const model = getVoiceModel('realtime', provider, id);
-    const session = await connectRealtime(model, context('eve'), { apiKey: 'k', ...connect });
+    const session = await connectRealtime(
+      model,
+      { ...context('eve'), ...(history && { history }) },
+      { apiKey: 'k', ...connect }
+    );
     await new Promise((resolve) => setImmediate(resolve));
     await session.close();
     unregister();
@@ -31,6 +35,14 @@ test('xai and openai realtime seed history, and xai resumption does not repeat i
       ]
     );
   }
+  const capped = await seeded(registerXaiRealtime, 'xai', 'grok-voice-latest', {}, [
+    { role: 'user', content: 'x'.repeat(16_000), timestamp: 1 },
+    { role: 'user', content: 'recent', timestamp: 2 },
+  ]);
+  assert.deepEqual(
+    capped.slice(1).map(({ item }) => item.content[0].text),
+    ['recent']
+  );
   const resumed = await seeded(registerXaiRealtime, 'xai', 'grok-voice-latest', {
     resumeHandle: 'conv-1',
   });

@@ -7,14 +7,13 @@ import {
   type DelegateOptions,
   EventFeed,
   functionTool,
-  historyTurns,
   mergeHeaders,
   parseArguments,
   parseRecord,
-  recentTurns,
   record,
   requireApiKey,
   resultText,
+  seedTurns,
   splitText,
   ToolSteps,
   text,
@@ -45,8 +44,6 @@ export interface MetaRealtimeOptions {
 }
 
 const maxItemChars = 3000;
-const maxHistoryTurns = 128;
-const maxHistoryChars = 16_000;
 
 function handshake(
   model: RealtimeModel<string>,
@@ -83,7 +80,7 @@ function handshake(
       },
     },
   };
-  const history = recentTurns(historyTurns(context.history), maxHistoryTurns, maxHistoryChars);
+  const history = seedTurns(context.history);
   if (history.length > 0) {
     session.preseeded_history = history.map((turn) => ({ role: turn.role, text: turn.text }));
   }

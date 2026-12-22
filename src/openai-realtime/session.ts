@@ -2,7 +2,7 @@ import type { JsonObject, Tool, ToolResultMessage, Usage } from '@earendil-works
 import type { AudioChunk, AudioFormat, TextSpan } from '../audio.ts';
 import { blankUsage } from '../blank-usage.ts';
 import { decodeAudioBase64, encodeAudioBase64 } from '../convert.ts';
-import { type HistoryTurn, historyTurns } from '../delegated.ts';
+import { type HistoryTurn, seedTurns } from '../delegated.ts';
 import { VoiceRequestError } from '../errors.ts';
 import type { Delivery, RealtimeModel } from '../models.ts';
 import type {
@@ -284,7 +284,7 @@ class VendorSession implements RealtimeSession {
   start(options: RealtimeOptions | undefined): void {
     this.#send(this.#sessionUpdate(this.#context));
     if (options?.resumeHandle === undefined || this.#dialect === 'openai') {
-      for (const turn of historyTurns(this.#context.history)) this.#send(historyItem(turn));
+      for (const turn of seedTurns(this.#context.history)) this.#send(historyItem(turn));
     }
     const signal = options?.signal;
     if (signal !== undefined) signal.addEventListener('abort', () => void this.close());
