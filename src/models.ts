@@ -28,6 +28,7 @@ export type SpeechApi = KnownSpeechApi | (string & {});
 
 export type KnownRealtimeApi =
   | 'openai-realtime'
+  | 'openai-live'
   | 'xai-realtime'
   | 'gemini-live'
   | 'elevenlabs-agents'
