@@ -106,6 +106,8 @@ class MuseSession implements RealtimeSession {
   #busy = false;
   #heldCreate = false;
   #muted = false;
+  #requested = false;
+  #cancelled = false;
   #closed = false;
 
   constructor(model: RealtimeModel<string>, wire: VoiceWire) {
@@ -153,6 +155,7 @@ class MuseSession implements RealtimeSession {
   interrupt(): void {
     this.#assertOpen();
     this.#muted = true;
+    this.#cancelled = this.#requested;
     this.#send({ type: 'response.cancel' });
   }
 
@@ -199,6 +202,7 @@ class MuseSession implements RealtimeSession {
     }
     this.#heldCreate = false;
     this.#busy = true;
+    this.#requested = true;
     this.#send({ type: 'response.create' });
   }
 
@@ -306,7 +310,9 @@ class MuseSession implements RealtimeSession {
         return;
       case 'response.created':
         this.#busy = true;
-        this.#muted = false;
+        this.#muted = this.#cancelled;
+        this.#requested = false;
+        this.#cancelled = false;
         return;
       case 'response.output_audio.delta':
         this.#audio(message);

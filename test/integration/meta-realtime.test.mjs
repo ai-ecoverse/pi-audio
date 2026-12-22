@@ -124,6 +124,27 @@ test('muse drops audio after a barge-in until the next response and queues respo
   }
 });
 
+test('muse keeps a response muted when it is interrupted before it starts', async () => {
+  const { session, unregister, server, next } = await openMuse();
+  try {
+    server({ type: 'session.created', session: { id: 's1' } });
+    await next('session_start');
+    const audio = { type: 'response.output_audio.delta', item_id: 'm1', delta: 'AQACAA==' };
+    session.sendText('hello');
+    session.interrupt();
+    server({ type: 'response.created' });
+    server(audio);
+    server({ type: 'response.done', status: 'cancelled' });
+    assert.equal((await next('response_done')).interrupted, true);
+    server({ type: 'response.created' });
+    server(audio);
+    await next('output_audio');
+  } finally {
+    unregister();
+    await session.close();
+  }
+});
+
 test('muse bills connected time and reports a refused handshake', async () => {
   const open = await openMuse();
   open.server({ type: 'session.created', session: { id: 's1' } });
