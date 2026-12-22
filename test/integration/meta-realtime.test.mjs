@@ -136,6 +136,10 @@ test('muse keeps a response muted when it is interrupted before it starts', asyn
     server(audio);
     server({ type: 'response.done', status: 'cancelled' });
     assert.equal((await next('response_done')).interrupted, true);
+    session.sendText('again');
+    session.interrupt();
+    server({ type: 'response.done', status: 'cancelled' });
+    await next('response_done');
     server({ type: 'response.created' });
     server(audio);
     await next('output_audio');

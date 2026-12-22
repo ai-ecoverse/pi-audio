@@ -282,6 +282,8 @@ class MuseSession implements RealtimeSession {
 
   #responseDone(message: Record<string, unknown>): void {
     this.#busy = false;
+    this.#requested = false;
+    this.#cancelled = false;
     const status = text(message.status) || text(record(message.response)?.status);
     this.#feed.push({
       type: 'response_done',
