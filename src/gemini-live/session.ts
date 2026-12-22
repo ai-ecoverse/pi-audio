@@ -707,7 +707,8 @@ export async function connectGeminiSession(
     gemini.wire !== undefined
       ? gemini.wire
       : (wireTarget: VoiceWireTarget) => openVoiceSocket(wireTarget, gemini.socket);
-  const session = new GeminiSession(model, context, gemini.vocabulary, open, target, open(target));
+  const vocabulary = context.vocabulary ?? gemini.vocabulary;
+  const session = new GeminiSession(model, context, vocabulary, open, target, open(target));
   const handle = options?.resumeHandle;
   session.start(handle);
   const signal = options?.signal;

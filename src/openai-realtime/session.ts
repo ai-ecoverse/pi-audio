@@ -104,6 +104,16 @@ function openaiSession(context: RealtimeContext, model: RealtimeModel<string>): 
   };
 }
 
+const maxKeyterms = 100;
+const maxKeytermChars = 50;
+
+function keyterms(vocabulary: string[] = []): JsonObject {
+  const terms = [...new Set(vocabulary.map((term) => term.trim()))]
+    .filter((term) => term !== '' && term.length <= maxKeytermChars)
+    .slice(0, maxKeyterms);
+  return terms.length === 0 ? {} : { keyterms: terms };
+}
+
 function xaiSession(
   context: RealtimeContext,
   model: RealtimeModel<string>,
@@ -118,7 +128,7 @@ function xaiSession(
     audio: {
       input: {
         format: { type: 'audio/pcm', rate: model.inputFormat.sampleRate },
-        transcription: { model: 'grok-transcribe' },
+        transcription: { model: 'grok-transcribe', ...keyterms(context.vocabulary) },
       },
       output: { format: { type: 'audio/pcm', rate: model.outputFormat.sampleRate } },
     },
@@ -357,7 +367,7 @@ class VendorSession implements RealtimeSession {
     if (patch.tools !== undefined) tools = patch.tools;
     let voice = this.#context.voice;
     if (patch.voice !== undefined) voice = patch.voice;
-    const context: RealtimeContext = { instructions, tools, voice };
+    const context: RealtimeContext = { ...this.#context, instructions, tools, voice };
     if (patch.instructions !== undefined) this.#context.instructions = context.instructions;
     if (patch.tools !== undefined) this.#context.tools = context.tools;
     if (patch.voice !== undefined) this.#context.voice = context.voice;
