@@ -106,7 +106,7 @@ class MuseSession implements RealtimeSession {
   #busy = false;
   #heldCreate = false;
   #muted = false;
-  #requested = false;
+  #requested: string | undefined;
   #cancelled = false;
   #closed = false;
 
@@ -155,7 +155,7 @@ class MuseSession implements RealtimeSession {
   interrupt(): void {
     this.#assertOpen();
     this.#muted = true;
-    this.#cancelled = this.#requested;
+    this.#cancelled = this.#requested !== undefined;
     this.#send({ type: 'response.cancel' });
   }
 
@@ -188,11 +188,11 @@ class MuseSession implements RealtimeSession {
     if (this.#closed) throw new VoiceRequestError('error', 'session is closed');
   }
 
-  #send(message: JsonObject & { type: string }): void {
+  #send(message: JsonObject & { type: string }): string {
     this.#events += 1;
-    this.#wire.send(
-      JSON.stringify({ event_id: `pi-${this.#events}`, type: message.type, message })
-    );
+    const id = `pi-${this.#events}`;
+    this.#wire.send(JSON.stringify({ event_id: id, type: message.type, message }));
+    return id;
   }
 
   #createResponse(): void {
@@ -202,8 +202,7 @@ class MuseSession implements RealtimeSession {
     }
     this.#heldCreate = false;
     this.#busy = true;
-    this.#requested = true;
-    this.#send({ type: 'response.create' });
+    this.#requested = this.#send({ type: 'response.create' });
   }
 
   #sendOutputs(outputs: Array<{ callId: string; output: string }>): void {
@@ -280,10 +279,23 @@ class MuseSession implements RealtimeSession {
     }
   }
 
-  #responseDone(message: Record<string, unknown>): void {
+  #release(): void {
     this.#busy = false;
-    this.#requested = false;
+    this.#requested = undefined;
     this.#cancelled = false;
+  }
+
+  #failed(error: Record<string, unknown>): void {
+    this.#feed.push({
+      type: 'error',
+      error: text(error.message),
+      fatal: this.#startedAt === undefined,
+    });
+    if (this.#requested !== undefined && error.event_id === this.#requested) this.#release();
+  }
+
+  #responseDone(message: Record<string, unknown>): void {
+    this.#release();
     const status = text(message.status) || text(record(message.response)?.status);
     this.#feed.push({
       type: 'response_done',
@@ -313,7 +325,7 @@ class MuseSession implements RealtimeSession {
       case 'response.created':
         this.#busy = true;
         this.#muted = this.#cancelled;
-        this.#requested = false;
+        this.#requested = undefined;
         this.#cancelled = false;
         return;
       case 'response.output_audio.delta':
@@ -335,11 +347,7 @@ class MuseSession implements RealtimeSession {
         this.#stepDone(message);
         return;
       case 'error':
-        this.#feed.push({
-          type: 'error',
-          error: text(record(message.error)?.message),
-          fatal: this.#startedAt === undefined,
-        });
+        this.#failed(record(message.error) ?? {});
         return;
       default:
         return;

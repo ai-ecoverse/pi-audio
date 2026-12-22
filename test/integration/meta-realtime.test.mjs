@@ -149,6 +149,25 @@ test('muse keeps a response muted when it is interrupted before it starts', asyn
   }
 });
 
+test('muse speaks again after the server refuses a response', async () => {
+  const { socket, session, unregister, server, next } = await openMuse();
+  try {
+    server({ type: 'session.created', session: { id: 's1' } });
+    await next('session_start');
+    const creates = () => socket.sent.filter((event) => event.type === 'response.create');
+    session.inject('Build done.', 'when_idle');
+    server({ type: 'error', error: { message: 'other', event_id: 'pi-0' } });
+    await next('error');
+    server({ type: 'error', error: { message: 'refused', event_id: creates()[0].event_id } });
+    await next('error');
+    session.inject('Tests done.', 'when_idle');
+    assert.equal(creates().length, 2);
+  } finally {
+    unregister();
+    await session.close();
+  }
+});
+
 test('muse bills connected time and reports a refused handshake', async () => {
   const open = await openMuse();
   open.server({ type: 'session.created', session: { id: 's1' } });
