@@ -6,14 +6,7 @@ import {
   pcmFormat,
 } from '../openai-realtime/session.ts';
 import { registerRealtimeApiProvider } from '../registry.ts';
-
-const voices = [
-  { id: 'eve', name: 'Eve' },
-  { id: 'ara', name: 'Ara' },
-  { id: 'rex', name: 'Rex' },
-  { id: 'sal', name: 'Sal' },
-  { id: 'leo', name: 'Leo' },
-];
+import { voices } from './voices.ts';
 
 export const grokVoiceLatest: RealtimeModel<'xai-realtime'> = {
   id: 'grok-voice-latest',

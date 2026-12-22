@@ -2,6 +2,7 @@ import type { JsonObject, Tool, ToolResultMessage, Usage } from '@earendil-works
 import type { AudioChunk, AudioFormat, TextSpan } from '../audio.ts';
 import { blankUsage } from '../blank-usage.ts';
 import { decodeAudioBase64, encodeAudioBase64 } from '../convert.ts';
+import { type HistoryTurn, seedTurns } from '../delegated.ts';
 import { VoiceRequestError } from '../errors.ts';
 import type { Delivery, RealtimeModel } from '../models.ts';
 import type {
@@ -133,6 +134,18 @@ function userItem(value: string): JsonObject {
       type: 'message',
       role: 'user',
       content: [{ type: 'input_text', text: value }],
+    },
+  };
+}
+
+function historyItem(turn: HistoryTurn): JsonObject {
+  if (turn.role === 'user') return userItem(turn.text);
+  return {
+    type: 'conversation.item.create',
+    item: {
+      type: 'message',
+      role: 'assistant',
+      content: [{ type: 'output_text', text: turn.text }],
     },
   };
 }
@@ -270,6 +283,9 @@ class VendorSession implements RealtimeSession {
 
   start(options: RealtimeOptions | undefined): void {
     this.#send(this.#sessionUpdate(this.#context));
+    if (options?.resumeHandle === undefined || this.#dialect === 'openai') {
+      for (const turn of seedTurns(this.#context.history)) this.#send(historyItem(turn));
+    }
     const signal = options?.signal;
     if (signal !== undefined) signal.addEventListener('abort', () => void this.close());
     void this.#read();

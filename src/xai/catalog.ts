@@ -1,14 +1,10 @@
 import type { AudioFormat } from '../audio.ts';
-import {
-  registerVoiceModel,
-  type SpeechModel,
-  type TranscriptionModel,
-  type VoiceInfo,
-} from '../models.ts';
+import { registerVoiceModel, type SpeechModel, type TranscriptionModel } from '../models.ts';
 import { registerSpeechApiProvider, registerTranscriptionApiProvider } from '../registry.ts';
 import { listenXAI } from './listen.ts';
 import { speakXAI } from './speak.ts';
 import { transcribeXAI } from './transcribe.ts';
+import { voices } from './voices.ts';
 
 const tokenCost = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
 const xai = 'https://api.x.ai/v1';
@@ -71,8 +67,6 @@ const container = (encoding: 'wav' | 'mp3' | 'flac', sampleRate: number): AudioF
   sampleRate,
   channels: 1,
 });
-
-const voices: VoiceInfo[] = ['eve', 'ara', 'rex', 'sal', 'leo'].map((id) => ({ id, name: id }));
 
 function xaiCatalog(): Array<TranscriptionModel<string> | SpeechModel<string>> {
   const transcription: TranscriptionModel<string> = {
