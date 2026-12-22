@@ -22,6 +22,7 @@ export interface RealtimeContext {
   tools: Tool[];
   voice: string;
   history?: Message[];
+  vocabulary?: string[];
 }
 
 export interface RealtimeToken {

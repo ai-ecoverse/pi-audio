@@ -119,6 +119,7 @@ await bindThinker(session, thinker, runDirectTool, {
 - **Delivery.** Text pushed into a live voice uses one vocabulary: `interrupt`, `when_idle` or `silent`. Gemini Live maps it natively to its tool scheduling. On blocking models (OpenAI, xAI, Gemini 3.1 Flash Live), `bindThinker` acknowledges `ask_agent` immediately and injects the result later.
 - **Truncation.** On barge-in, `interrupt({ itemId, heardMs })` truncates the provider's context to what was heard: `conversation.item.truncate` on OpenAI and xAI. Gemini has no truncate call.
 - **Browser auth.** `mintRealtimeToken` runs where the API key lives and returns a short-lived `{ value, expiresAt, model, url? }`. It covers OpenAI and xAI client secrets, Gemini constrained auth tokens, ElevenLabs signed URLs and Fish LiveKit sessions.
+- **Vocabulary.** `context.vocabulary` lists names the user may say, to help the provider spell them. Grok Voice takes the first 100 terms of at most 50 characters as `keyterms`, and Gemini 3.8 Live takes the list as `customVocabulary`. The other adapters ignore it: GPT-Live refuses such a field, and Muse Realtime Voice documents none.
 - **Cloudflare AI Gateway.** Pass `gateway` to `connectRealtime` to run the same protocols through the gateway.
 - **Sessions.** Gemini Live reconnects on `goAway` with session resumption and uses sliding-window context compression. `RealtimeLedger` meters each session, and `close()` returns its priced usage.
 
