@@ -128,7 +128,7 @@
     "@types/node": "26.6.12",
     "esbuild": "0.28.2",
     "lefthook": "2.3.3",
-    "monocart-coverage-reports": "3.3.1",
+    "monocart-coverage-reports": "3.3.2",
     "node-web-audio-api": "2.2.0",
     "semantic-release": "26.0.2",
     "semver": "7.8.6",
