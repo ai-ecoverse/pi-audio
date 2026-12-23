@@ -23,8 +23,7 @@ export const askAgent: Tool = {
 };
 
 export type ThinkerUpdate =
-  | { type: 'progress'; text: string }
-  | { type: 'result'; message: ToolResultMessage };
+  { type: 'progress'; text: string } | { type: 'result'; message: ToolResultMessage };
 
 export interface Thinker {
   ask(

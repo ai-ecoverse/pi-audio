@@ -2,9 +2,7 @@ import type { AudioSink, AudioSource } from './audio.ts';
 import type { VoicePhase } from './turns.ts';
 
 export type CueSource =
-  | { url: string }
-  | { buffer: AudioBuffer }
-  | { synth: (ctx: BaseAudioContext) => AudioNode };
+  { url: string } | { buffer: AudioBuffer } | { synth: (ctx: BaseAudioContext) => AudioNode };
 
 export type Cue =
   | { kind: 'loop'; source: CueSource; gain: number }

@@ -96,9 +96,7 @@ declare module '@earendil-works/pi-ai' {
 }
 
 export type VoiceModel =
-  | TranscriptionModel<TranscriptionApi>
-  | SpeechModel<SpeechApi>
-  | RealtimeModel<RealtimeApi>;
+  TranscriptionModel<TranscriptionApi> | SpeechModel<SpeechApi> | RealtimeModel<RealtimeApi>;
 
 export type VoiceModelType = VoiceModel['type'];
 
