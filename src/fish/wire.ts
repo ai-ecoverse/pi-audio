@@ -27,13 +27,7 @@ const speechNames: Record<string, string> = {
 };
 
 export type PackValue =
-  | null
-  | boolean
-  | number
-  | string
-  | Uint8Array
-  | PackValue[]
-  | { [key: string]: PackValue };
+  null | boolean | number | string | Uint8Array | PackValue[] | { [key: string]: PackValue };
 
 export interface FishFile {
   data: Uint8Array;
