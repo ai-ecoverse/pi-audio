@@ -130,7 +130,7 @@
     "lefthook": "2.3.3",
     "monocart-coverage-reports": "3.3.2",
     "node-web-audio-api": "2.2.0",
-    "semantic-release": "26.0.2",
+    "semantic-release": "26.0.3",
     "semver": "7.8.6",
     "typescript": "7.1.2",
     "web-audio-api": "1.6.0"
