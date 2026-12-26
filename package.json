@@ -119,7 +119,7 @@
     "release": "semantic-release"
   },
   "devDependencies": {
-    "@ai-ecoverse/slicc-shared-web": "3.17.3",
+    "@ai-ecoverse/slicc-shared-web": "3.17.5",
     "@ai-ecoverse/wasm-webrtc-audio-processing": "2.1.0-2",
     "@biomejs/biome": "2.6.11",
     "@earendil-works/chord": "1.10.0",
