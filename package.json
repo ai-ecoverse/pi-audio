@@ -122,7 +122,7 @@
     "@ai-ecoverse/slicc-shared-web": "3.17.6",
     "@ai-ecoverse/wasm-webrtc-audio-processing": "2.1.0-2",
     "@biomejs/biome": "2.6.11",
-    "@earendil-works/chord": "1.10.0",
+    "@earendil-works/chord": "1.11.0",
     "@earendil-works/pi-ai": "1.10.0",
     "@earendil-works/pi-durable": "1.10.0",
     "@types/node": "26.6.12",
