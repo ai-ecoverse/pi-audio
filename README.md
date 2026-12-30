@@ -1,5 +1,7 @@
 # pi-audio
 
+![A ceramic blackbird sings steam from the middle of a pie](https://raw.githubusercontent.com/ai-ecoverse/pi-audio/main/docs/hero.webp)
+
 Voice bindings for [pi](https://github.com/earendil-works/pi): speech-to-text, text-to-speech and realtime speech, in pi's own style. Built for pi-coding-agent plugins and [slicc-agent](https://github.com/ai-ecoverse/slicc-agent).
 
 ```sh
